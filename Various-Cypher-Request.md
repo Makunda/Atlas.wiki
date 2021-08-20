@@ -11,3 +11,10 @@ o.Name as `Name`,
 CASE WHEN  max(LENGTH(path) + 1) IS NULL THEN 1 ELSE  max(LENGTH(path) + 1) END as `Length Path`, 
 COUNT(DISTINCT m) as `Number of objects`
 ```
+
+
+### Merge SQL Files
+```
+$outfile = "../SQLMerge.sql"
+Get-ChildItem -Path $path -Filter "*.sql" | Get-Content | Add-Content -Path $outfile
+``` 

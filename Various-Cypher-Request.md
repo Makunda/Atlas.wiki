@@ -1,7 +1,8 @@
 # Database Migration
 
 ### Get the full path ( Top -- > bottom ) of the table
-```MATCH (o:Object:Application) 
+```
+MATCH (o:Object:Application) 
 WHERE o.Type="Oracle Table"
 OPTIONAL MATCH path=(o)<-[*..5]-(m:Object) 
 WHERE m.Type CONTAINS "Oracle"
